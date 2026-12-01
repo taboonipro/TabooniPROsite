@@ -131,7 +131,7 @@ function dock(){
     <div class="ie-menu">
       <div class="ie-tip"><b>كمبيوتر:</b> اضغط Ctrl (⌘ بالماك) وكبسة على أي نص أو صورة.<br><b>تلفون:</b> شغّل «تعديل باللمس»، كبسة على الاشي، وبعدين طفّيه لتتنقّل.</div>
       <button class="ie-b" id="ieHid">النصوص المخفية</button>
-      <a class="ie-b" href="admin.html" target="_blank" rel="noopener" style="text-decoration:none">لوحة الإدارة الكاملة</a>
+      <a class="ie-b" href="/admin/" target="_blank" rel="noopener" style="text-decoration:none">لوحة الإدارة الكاملة</a>
       <button class="ie-b" id="ieOut">إنهاء وضع التعديل</button>
       <button class="ie-b red" id="ieLogout">خروج من الحساب</button>
     </div></div>`);

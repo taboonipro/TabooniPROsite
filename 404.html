@@ -2,7 +2,9 @@
 <script>
 /* تحويل الروابط: /admin → لوحة الإدارة، /quote → عروض الأسعار، /edit → التعديل المباشر، روابط Shopify القديمة → المنيو */
 (function(){var p=location.pathname.toLowerCase().replace(/\/+$/,'');
-  if(/^\/(admin|ادارة|dashboard)/.test(decodeURIComponent(p))){location.replace('/admin.html');return}
+  if(/^\/(admin|ادارة|dashboard)/.test(decodeURIComponent(p))){location.replace('/admin/');return}
+  if(/^\/(vip-?admin|vip_admin|ادارة-vip)/.test(decodeURIComponent(p))){location.replace('/vipadmin/');return}
+  if(/^\/(vip|stamps|طبعات)/.test(decodeURIComponent(p))){location.replace('/vip/');return}
   if(/^\/(quote|quotes|offer)/.test(p)){location.replace('/quote.html');return}
   if(/^\/edit/.test(p)){location.replace('/?edit');return}
   location.replace('/#/'+(/\/(products|collections)/.test(p)?'menu':'home'));})();

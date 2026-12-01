@@ -281,7 +281,7 @@ async function afterLogin(){
 /* ---------- الشاشة الرئيسية ---------- */
 function shell(body){
   app.innerHTML=`<header class="top"><div class="wrap"><img src="assets/logo.png" alt=""><h1><small>טאבוני פרו · ${QVER}</small>${VIEW==='hist'?'הצעות שמורות':(Q.number?'הצעה '+esc(Q.number):'הצעת מחיר חדשה')}</h1>
-    <button class="ib ${VIEW==='edit'?'on':''}" id="vEdit">הצעה</button><button class="ib ${VIEW==='hist'?'on':''}" id="vHist">היסטוריה</button><a class="ib" href="admin.html" title="ניהול האתר">⚙</a></div></header>
+    <button class="ib ${VIEW==='edit'?'on':''}" id="vEdit">הצעה</button><button class="ib ${VIEW==='hist'?'on':''}" id="vHist">היסטוריה</button><a class="ib" href="/admin/" title="ניהול האתר">⚙</a></div></header>
     <main><div class="wrap">${body}</div></main>`;
   $('#vEdit').onclick=()=>{VIEW='edit';render()};
   $('#vHist').onclick=()=>{VIEW='hist';render()};
