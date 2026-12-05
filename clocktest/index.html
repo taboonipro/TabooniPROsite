@@ -27,7 +27,30 @@
 :root{--ink:#293453;--muted:#77819c;--line:#e8eafa;--panel:#ffffffd9;--purple:#8474db;--purple-d:#7466d4;--shadow:0 15px 45px #717aa51c;color-scheme:light}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:#f7f9ff;color:var(--ink);font:600 16px/1.35 'Baloo Bhaijaan 2',Tahoma,'Segoe UI',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+@font-face{font-family:'CC Cairo';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/cairo-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:'CC Cairo';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/cairo-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'CC Cairo';font-style:normal;font-display:swap;font-weight:800 900;src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:'CC Cairo';font-style:normal;font-display:swap;font-weight:800 900;src:url(fonts/cairo-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'CC Tajawal';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/tajawal-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:'CC Tajawal';font-style:normal;font-display:swap;font-weight:400 700;src:url(fonts/tajawal-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'CC Tajawal';font-style:normal;font-display:swap;font-weight:800 900;src:url(fonts/tajawal-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE80-FEFC}
+@font-face{font-family:'CC Tajawal';font-style:normal;font-display:swap;font-weight:800 900;src:url(fonts/tajawal-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ff:'Baloo Bhaijaan 2',Tahoma,'Segoe UI',system-ui,sans-serif}
+html[data-font=cairo]{--ff:'CC Cairo',Tahoma,'Segoe UI',system-ui,sans-serif}
+html[data-font=tajawal]{--ff:'CC Tajawal',Tahoma,'Segoe UI',system-ui,sans-serif}
+html[data-font=arial]{--ff:Arial,'Helvetica Neue',Helvetica,'Noto Sans Arabic','Noto Sans',sans-serif}
+html[data-font=tahoma]{--ff:Tahoma,'Segoe UI',Arial,'Noto Sans Arabic',sans-serif}
+html[data-font=segoe]{--ff:'Segoe UI',system-ui,-apple-system,Roboto,'Noto Sans Arabic',sans-serif}
+html[data-font=naskh]{--ff:'Traditional Arabic','Simplified Arabic','Noto Naskh Arabic','Droid Arabic Naskh',serif}
+html[data-font=arial] body,html[data-font=tahoma] body,html[data-font=segoe] body,html[data-font=naskh] body{font-weight:700}
+html[data-font=naskh] body{font-size:18px}
+.fontlist{display:grid;gap:10px;margin:8px 0 0}
+.fopt{display:flex;align-items:center;justify-content:space-between;gap:14px;border:2px solid #e6e9f7;background:#fff;border-radius:16px;padding:10px 16px;text-align:start;cursor:pointer}
+.fopt[aria-checked=true]{border-color:#7466d4;background:#f4f1ff;box-shadow:0 6px 16px #7466d426}
+.fopt .fn{font-size:14px;color:#7a829b;font-family:system-ui,Arial,sans-serif;font-weight:700;white-space:nowrap}
+.fopt .fs{font-size:clamp(20px,3.4vmin,30px);color:#2d3358;font-weight:800;line-height:1.5;white-space:nowrap}
+.fopt .fs b{direction:ltr;unicode-bidi:isolate;margin-inline-start:12px}
+body{margin:0;background:#f7f9ff;color:var(--ink);font:600 16px/1.35 var(--ff);-webkit-text-size-adjust:100%}
 body:before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 8% 4%,#ffdfeca8,transparent 35%),radial-gradient(ellipse at 94% 10%,#cdddffb5,transparent 36%),radial-gradient(ellipse at 40% 95%,#d6f7e9b0,transparent 37%),linear-gradient(145deg,#fafbff,#f2f5ff)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
@@ -400,6 +423,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
     <div class="top-tools">
       <span class="status"><i></i><span id="clsName">الصف الأول</span></span>
       <button class="soft-btn" id="demoBtn" type="button">▶ تجربة الوقت</button>
+      <button class="soft-btn" id="fontBtn" type="button">Aa نوع الخط</button>
       <button class="soft-btn" id="fsBtn" type="button">⛶ ملء الشاشة</button>
       <button class="soft-btn" id="setBtn" type="button">⚙ إعدادات المعلّمة</button>
       <button class="soft-btn" id="allBtn" type="button" hidden>◧ كل الصفوف</button>
@@ -590,6 +614,7 @@ input,textarea,select{-webkit-user-select:text;user-select:text}
 
 <dialog class="modal" id="cfmDlg"><div class="modal-in" style="text-align:center"><h2>حفظ التعديلات؟</h2><p class="sub" id="cfmSub"></p><ul id="cfmList"></ul><div class="ctl" style="justify-content:center;gap:12px;margin-top:12px"><button class="primary" id="cfmYes" type="button">نعم</button><button class="mini" id="cfmNo" type="button">لا</button></div></div></dialog>
 
+<dialog class="modal" id="fontDlg"><div class="modal-in"><div class="modal-head"><h2>نوع الخط · Font</h2><button class="primary" id="fontClose" type="button">OK</button></div><p class="sub">اختاري الخط الأوضح لعينيك. يُحفظ على هذا الجهاز.</p><div class="fontlist" id="fontList" role="radiogroup"></div></div></dialog>
 <dialog class="modal" id="logDlg"><div class="modal-in"><div class="modal-head"><h2>Log</h2><button class="primary" id="logClose" type="button">OK</button></div><p class="sub">سجل التعديلات: التاريخ والساعة.</p><div id="logList"></div></div></dialog>
 
 <div class="install" id="install" role="dialog" aria-modal="true" aria-labelledby="installT">

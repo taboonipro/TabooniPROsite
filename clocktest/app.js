@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var VERSION='v1.10';
+var VERSION='v1.11';
 var KEY='classclock:prefs1';
 try{localStorage.removeItem('classclock:v4');localStorage.removeItem('classclock:v3');}catch(e){}
 var DAY_KEYS=['sun','mon','tue','wed','thu'];
@@ -141,7 +141,7 @@ function sector(ri,ro,a1,a2){
   h='';
   for(i=1;i<=12;i++){
     p=polar(162,i*30);
-    h+='<text x="'+r2(p[0])+'" y="'+r2(p[1])+'" font-size="60" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#3c4374" style="font-family:\'Baloo Bhaijaan 2\',Arial,sans-serif">'+i+'</text>';
+    h+='<text x="'+r2(p[0])+'" y="'+r2(p[1])+'" font-size="60" font-weight="800" text-anchor="middle" dominant-baseline="central" fill="#3c4374" style="font-family:inherit">'+i+'</text>';
   }
   $('numbers').innerHTML=h;
 })();
@@ -789,6 +789,34 @@ $('demoPlay').addEventListener('click',function(){
     slider.value=String(Math.round(demo));$('demoTime').textContent=hhmm(demo);tick();
   },250);
 });
+
+
+/* ---------- font picker (per device) ---------- */
+(function(){
+  var FK='classclock:font',FONTS=[
+    ['','الخط الحالي (مدوّر)','Baloo','\'Baloo Bhaijaan 2\',Tahoma,sans-serif'],
+    ['cairo','Cairo — واضح وحديث','Cairo','\'CC Cairo\',Tahoma,sans-serif'],
+    ['tajawal','Tajawal — بسيط','Tajawal','\'CC Tajawal\',Tahoma,sans-serif'],
+    ['arial','Arial','Arial','Arial,\'Noto Sans Arabic\',sans-serif'],
+    ['tahoma','Tahoma','Tahoma','Tahoma,\'Segoe UI\',Arial,sans-serif'],
+    ['segoe','Segoe UI / خط الجهاز','System','\'Segoe UI\',system-ui,Roboto,\'Noto Sans Arabic\',sans-serif'],
+    ['naskh','نسخ تقليدي (كالكتب)','Naskh','\'Traditional Arabic\',\'Noto Naskh Arabic\',serif']];
+  function get(){try{return localStorage.getItem(FK)||'';}catch(e){return '';}}
+  function apply(k){var h=document.documentElement;if(k)h.setAttribute('data-font',k);else h.removeAttribute('data-font');}
+  function paint(){
+    var cur=get(),box=$('fontList');box.innerHTML='';
+    FONTS.forEach(function(f){
+      var b=document.createElement('button');b.type='button';b.className='fopt';b.setAttribute('role','radio');b.setAttribute('aria-checked',f[0]===cur?'true':'false');
+      b.innerHTML='<span class="fs" style="font-family:'+f[3]+'">ساعة الأوائل <b>09:20</b></span><span class="fn"></span>';
+      b.querySelector('.fn').textContent=f[1];
+      b.addEventListener('click',function(){try{if(f[0])localStorage.setItem(FK,f[0]);else localStorage.removeItem(FK);}catch(e){}apply(f[0]);paint();});
+      box.appendChild(b);
+    });
+  }
+  apply(get());
+  $('fontBtn').addEventListener('click',function(){paint();$('fontDlg').showModal();});
+  $('fontClose').addEventListener('click',function(){$('fontDlg').close();});
+})();
 
 /* ---------- fullscreen ---------- */
 var fsBtn=$('fsBtn');
