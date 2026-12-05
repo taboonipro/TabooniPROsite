@@ -1,7 +1,7 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var VERSION='v1.11';
+var VERSION='v1.12';
 var KEY='classclock:prefs1';
 try{localStorage.removeItem('classclock:v4');localStorage.removeItem('classclock:v3');}catch(e){}
 var DAY_KEYS=['sun','mon','tue','wed','thu'];
@@ -177,9 +177,12 @@ function retrigger(el){el.classList.remove('pop');void el.offsetWidth;el.classLi
 function fitName(){
   var h=$('subject'),box=h.closest('.subject-main');
   if(!h||!box)return;
-  h.style.fontSize='';
+  h.style.fontSize='';if($('subtitle'))$('subtitle').style.fontSize='';
   var fs=parseFloat(getComputedStyle(h).fontSize),g=0;
-  while((h.scrollWidth>h.clientWidth+1||box.scrollHeight>box.clientHeight+1)&&fs>18&&g<60){fs-=2;h.style.fontSize=fs+'px';g++;}
+  var info=h.parentNode,sub=$('subtitle');
+  function over(){return h.scrollWidth>h.clientWidth+1||info.offsetHeight+10>box.clientHeight;}
+  while(over()&&fs>18&&g<80){fs-=2;h.style.fontSize=fs+'px';if(sub){sub.style.fontSize=Math.max(14,Math.min(parseFloat(getComputedStyle(sub).fontSize),fs*.42))+'px';}g++;}
+  if(sub&&!g)sub.style.fontSize='';
 }
 function renderNow(idx,live){
   var n=periods.length,state,th,icon,tag,subject,sub,time='';
@@ -833,6 +836,7 @@ syncDemoRange();
 tick();
 setInterval(tick,1000);
 window.addEventListener('resize',fitName);
+(function(){var b=document.querySelector('.subject-main'),q=0;if(b&&window.ResizeObserver){new ResizeObserver(function(){if(q)return;q=requestAnimationFrame(function(){q=0;fitName();});}).observe(b);}})();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitName);
 
 /* ---------- API for the cloud layer (auth.js) ---------- */
